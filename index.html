@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B.I.G.P. — Mission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fond: #2c2d78;
+    --or: #d4af37;
+    --jaune: #f0c000;
+    --jaune-clair: #ffd700;
+    --erreur: #ff8a8a;
+    --police: "Pixelify Sans", "Courier New", monospace;
+    --epais: 4px;                          /* épaisseur des traits dorés */
+    --long: clamp(48px, 14vw, 270px);      /* longueur horizontale des coins */
+    --haut: clamp(36px, 8vw, 140px);       /* longueur verticale des coins */
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  html { background: var(--fond); }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--fond);
+    color: var(--jaune);
+    font-family: var(--police);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Cadre doré : un seul élément collé aux 4 bords de l'écran, donc toujours aligné */
+  .cadre {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--or), var(--or)) top left     / var(--long)  var(--epais) no-repeat,
+      linear-gradient(var(--or), var(--or)) top left     / var(--epais) var(--haut)  no-repeat,
+      linear-gradient(var(--or), var(--or)) top right    / var(--long)  var(--epais) no-repeat,
+      linear-gradient(var(--or), var(--or)) top right    / var(--epais) var(--haut)  no-repeat,
+      linear-gradient(var(--or), var(--or)) bottom left  / var(--long)  var(--epais) no-repeat,
+      linear-gradient(var(--or), var(--or)) bottom left  / var(--epais) var(--haut)  no-repeat,
+      linear-gradient(var(--or), var(--or)) bottom right / var(--long)  var(--epais) no-repeat,
+      linear-gradient(var(--or), var(--or)) bottom right / var(--epais) var(--haut)  no-repeat;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 1rem;
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+  }
+
+  .ecran { width: 100%; }
+  .ecran[hidden] { display: none; }
+
+  h1 {
+    font-weight: 600;
+    font-size: clamp(1.8rem, 6vw, 5rem);
+    line-height: 1.3;
+    margin: 0;
+    color: var(--jaune);
+    overflow-wrap: break-word;
+  }
+
+  label {
+    display: block;
+    font-size: clamp(1.2rem, 4.5vw, 1.8rem);
+    color: var(--jaune-clair);
+    margin-bottom: 1.2rem;
+  }
+
+  .ligne {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  input[type="text"] {
+    font-family: var(--police);
+    font-size: 1.5rem;            /* >= 16px : évite le zoom automatique sur iPhone */
+    color: var(--jaune);
+    background: rgba(0, 0, 0, 0.25);
+    border: 3px solid var(--or);
+    border-radius: 0;
+    padding: 0.6rem 1rem;
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+    text-align: center;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input[type="text"]:focus-visible {
+    border-color: var(--jaune-clair);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.35);
+  }
+
+  button {
+    font-family: var(--police);
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--fond);
+    background: var(--jaune);
+    border: 3px solid var(--or);
+    border-radius: 0;
+    padding: 0.6rem 1.6rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  button:hover { background: var(--jaune-clair); }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  .message {
+    min-height: 1.6em;
+    margin: 1.5rem 0 0;
+    font-size: clamp(1rem, 3.5vw, 1.5rem);
+    color: var(--erreur);
+  }
+
+  .secoue { animation: secoue 0.35s; }
+  @keyframes secoue {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .secoue { animation: none; }
+  }
+
+  footer {
+    padding: 1rem 1.5rem;
+    padding-bottom: max(1.3rem, calc(env(safe-area-inset-bottom) + 0.8rem));
+    font-size: clamp(0.7rem, 2.6vw, 1rem);
+    line-height: 1.4;
+    color: var(--or);
+  }
+
+  /* Téléphone : champ et bouton l'un sous l'autre, pleine largeur */
+  @media (max-width: 560px) {
+    .ligne { flex-direction: column; }
+    input[type="text"] { max-width: none; }
+    button { width: 100%; }
+    main { padding-top: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cadre" aria-hidden="true"></div>
+
+<main>
+  <!-- Écran 1 : le code -->
+  <section id="ecran-code" class="ecran">
+    <form id="formulaire" autocomplete="off">
+      <label for="code">Entrez le code :</label>
+      <div class="ligne">
+        <input type="text" id="code" name="code"
+               autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+               enterkeyhint="go">
+        <button type="submit">Valider</button>
+      </div>
+      <p class="message" id="message" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Écran 2 : réussite -->
+  <section id="ecran-bravo" class="ecran" hidden>
+    <h1>Bravo, vous avez terminer votre premiere mission !</h1>
+  </section>
+</main>
+
+<footer>© 2026 B.I.G.P. — Tous droits réservés.</footer>
+
+<script>
+  // Le code est stocké encodé (base64) de la forme normalisée : minuscules, sans espaces.
+  // Pour changer le code : dans la console du navigateur, tape btoa("nouveaucode")
+  const CODE = "aGVsbG9raXR0eQ==";
+
+  const formulaire = document.getElementById("formulaire");
+  const champ = document.getElementById("code");
+  const message = document.getElementById("message");
+
+  function normaliser(texte) {
+    return texte
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // accents
+      .toLowerCase()
+      .replace(/\s+/g, "");                              // espaces
+  }
+
+  formulaire.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (btoa(normaliser(champ.value)) === CODE) {
+      document.getElementById("ecran-code").hidden = true;
+      document.getElementById("ecran-bravo").hidden = false;
+    } else {
+      message.textContent = "Code incorrect. Réessayez.";
+      formulaire.classList.remove("secoue");
+      void formulaire.offsetWidth;
+      formulaire.classList.add("secoue");
+      champ.select();
+    }
+  });
+</script>
+</body>
+</html>
